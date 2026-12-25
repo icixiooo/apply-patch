@@ -4,13 +4,15 @@ A standalone Rust CLI for applying [OpenAI Codex](https://github.com/openai/code
 
 ## Install
 
-With a current stable Rust toolchain:
+Download the archive for your system from [GitHub Releases](https://github.com/icixiooo/apply-patch/releases). Extract `apply_patch` (`apply_patch.exe` on Windows) to a directory on your `PATH`. Each release includes `SHA256SUMS` for verifying the archives.
+
+To build from source with stable Rust:
 
 ```sh
 cargo install --locked --git https://github.com/icixiooo/apply-patch
 ```
 
-The executable is named `apply_patch` (with an underscore). From a local checkout, use `cargo install --locked --path .` instead.
+From a local checkout, use `cargo install --locked --path .` instead.
 
 ## Usage
 
