@@ -1,0 +1,38 @@
+# Modified from OpenAI Codex for standalone use.
+
+[package]
+name = "apply-patch"
+version = "0.1.0"
+edition = "2024"
+license = "MIT" # Upstream Codex code remains under Apache-2.0; see NOTICE.
+description = "Apply Codex patches to local files with optional JSON change reports"
+repository = "https://github.com/icixiooo/apply-patch"
+
+[lib]
+name = "apply_patch"
+path = "src/lib.rs"
+
+[[bin]]
+name = "apply_patch"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"
+
+[dependencies]
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+similar = "2.7"
+thiserror = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+assert_matches = "1.5"
+pretty_assertions = "1.4"
+tempfile = "3"

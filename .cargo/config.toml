@@ -1,0 +1,6 @@
+[alias]
+# Use O2 on Windows x64; Linux keeps Cargo's release default of O3.
+win64 = [
+    "build", "--locked", "--release", "--target", "x86_64-pc-windows-gnu",
+    "--config", "profile.release.opt-level=2",
+]
